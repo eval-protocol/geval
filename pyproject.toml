@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ep-geval"
+version = "0.1.0"
+description = "Native G-Eval benchmark package for Eval Protocol"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+  { name = "Eval Protocol", email = "info@fireworks.ai" }
+]
+license = { text = "MIT" }
+dependencies = [
+  "eval-protocol>=0.3.0",
+  "openai>=1.78.1",
+  "pytest>=8.0.0",
+  "pytest-asyncio>=0.21.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "ruff>=0.9.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/eval-protocol/geval"
+Repository = "https://github.com/eval-protocol/geval"
+
+[project.scripts]
+geval-build-data = "geval.prepare_data:main"
+
+[tool.setuptools.packages.find]
+include = ["geval*"]
+
+[tool.ruff]
+line-length = 119
+target-version = "py310"
+
+[tool.pytest.ini_options]
+addopts = "-q -s"
+testpaths = ["tests", "benchmarks"]
+python_files = ["test_*.py"]
